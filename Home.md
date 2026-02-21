@@ -6,38 +6,9 @@ Kirra Scheduler is a web-based planning tool for scheduling open-cut mining dril
 
 ---
 
-## Quick Start
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/) v18 or later
-- npm (bundled with Node.js)
-
-### Install and Run
-
-```bash
-git clone https://github.com/brentbuffham/KirraScheduler.git
-cd KirraScheduler
-npm install
-npm run dev
-```
-
-The development server opens at `http://localhost:5173/` (or the next available port).
-
-### Build for Production
-
-```bash
-npm run build
-npm run preview   # preview the production build locally
-```
-
-Output goes to the `dist/` folder, ready for static hosting.
-
----
-
 ## Pages
 
-- [[Quick-Start]] -- Installation, first run, and configuration
+- [[Quick-Start]] -- First-time user guide: set up equipment, add blasts, and build your schedule
 - [[Gantt-Chart]] -- The main scheduling view
 - [[Drill-Blocks]] -- Splitting blasts into independently-scheduled blocks
 - [[Equipment]] -- Managing drill rigs, MPUs, and personnel

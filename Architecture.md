@@ -2,6 +2,19 @@
 
 Kirra Scheduler is a vanilla JavaScript application built with **Vite** (v6). No frameworks — just ES modules, CSS custom properties, and the DOM API.
 
+## Developer Setup
+
+Requires [Node.js](https://nodejs.org/) v18+ and npm.
+
+```bash
+git clone https://github.com/brentbuffham/KirraScheduler.git
+cd KirraScheduler
+npm install
+npm run dev       # development server with hot reload
+npm run build     # production build to dist/
+npm run preview   # preview the production build locally
+```
+
 ## Project Structure
 
 ```
