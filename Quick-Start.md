@@ -124,27 +124,53 @@ Hold **Shift** or **Alt** while scrolling the mouse wheel to scroll the chart si
 
 If you use Kirra Blast Design, you can import your project directly:
 
-1. Click the **IMPORT / DXF** tab
-2. In the **Kirra Project Import** section, drag and drop your `.kirra` or `.json` project file
-3. The importer will extract your blast holes, group them by entity name, and calculate drill meters, hole types, and explosive estimates
-4. A preview dialog shows the imported blasts — review them and click **Confirm** to add them to your schedule
-5. Switch back to the Gantt tab and assign drills, set dates, and adjust as needed
+### Option A: Kirra Project (.kirra / .json)
 
-**Note:** Only blast holes and KAD boundary polygons are imported for scheduling. Surfaces, images, and point clouds are noted but not used.
+1. Click the **IMPORT / DXF** tab
+2. In the **Kirra Scheduler Project Import** section, drag and drop your `.kirra` or `.json` project file
+3. The importer will extract your blast holes, group them by entity name, and calculate drill meters, hole types, and explosive estimates
+4. Surfaces and solids are preserved for 3D playback
+5. A preview dialog shows the imported blasts -- review them and click **Confirm** to add them to your schedule
+6. Switch back to the Gantt tab and assign drills, set dates, and adjust as needed
+
+### Option B: Kirra Application Project (.kap)
+
+1. Click the **IMPORT / DXF** tab
+2. In the **Kirra Application Project (.kap)** section, drag and drop your `.kap` file
+3. The importer extracts surfaces (pit shells), blast holes, drawings, and charge configurations
+4. The import log shows progress and a summary of what was loaded
+5. Switch to the **3D PLAYBACK** tab to see your pit shell surfaces rendered in 3D
 
 ---
 
-## Step 8: Export Your Schedule
+## Step 8: View in 3D
 
-Click the **Export** button in the header to download the complete schedule as a JSON file. This includes all blasts, dates, equipment assignments, drill blocks, and dependency settings.
+After importing spatial data (surfaces from a `.kap` or `.kirra` file):
+
+1. Click the **3D PLAYBACK** tab
+2. The pit shell surfaces render with elevation-gradient colouring
+3. Use the sidebar to toggle surface visibility and adjust opacity
+4. Click **Top**, **Iso**, or **3D** for camera presets
+5. Use the timeline controls at the bottom to step through the schedule day by day
+
+---
+
+## Step 9: Export Your Schedule
+
+Click the **Export** button in the header. Two formats are available:
+
+- **Kirra Gantt Project (.kgp)** -- Saves the complete scheduler state, including spatial data for 3D playback. Can be re-imported to fully restore the schedule.
+- **CSV** -- A spreadsheet-friendly summary of all blasts with key metrics.
 
 ---
 
 ## Tips
 
-- **Dark mode / Light mode** — Click the sun/moon icon in the header to switch. Your preference is remembered.
-- **Colourblind mode** — Click the **CB** button for a deuteranopia-safe palette that replaces red/green with magenta/blue.
-- **Dependency connectors** — Green arrows between sections show the dependency chain. They turn red if a dependency is breached.
-- **Maintenance warnings** — If a drill is scheduled during its maintenance window, the affected dates are highlighted red and a warning icon appears.
-- **Blast Overview tab** — Shows a summary table of all blasts with key metrics, useful for a quick check before printing or sharing.
-- **Explosive Forecast tab** — Shows projected explosive consumption across your schedule.
+- **Dark mode / Light mode** -- Click the sun/moon icon in the header to switch. Your preference is remembered.
+- **Colourblind mode** -- Click the **CB** button for a deuteranopia-safe palette that replaces red/green with magenta/blue.
+- **Dependency connectors** -- Green arrows between sections show the dependency chain. They turn red if a dependency is breached.
+- **Maintenance warnings** -- If a drill is scheduled during its maintenance window, the affected dates are highlighted red and a warning icon appears.
+- **Blast Overview tab** -- Shows a summary table of all blasts with key metrics, useful for a quick check before printing or sharing.
+- **Explosive Forecast tab** -- Shows projected explosive consumption across your schedule.
+- **3D Playback** -- Import a `.kap` file from the Kirra App to see your pit shell surfaces in 3D. The timeline lets you animate the schedule day by day.
+- **KAP files** -- These are ZIP archives containing JSON data. They can be large (80MB+ surfaces) so import may take 30-60 seconds for production sites.

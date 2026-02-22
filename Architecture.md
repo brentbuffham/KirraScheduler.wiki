@@ -20,15 +20,16 @@ npm run preview   # preview the production build locally
 ```
 KirraScheduler/
   index.html              Entry point — all HTML markup
-  package.json            Vite dev dependency only
-  vite.config.js          (default config)
+  package.json            Dependencies: three, jszip (+ vite dev)
+  vite.config.js          Base path, output dir config
   public/
     icons/                Static assets (app icons)
-  dist/                   Production build output
+  docs/                   Production build output (GitHub Pages)
   src/
     main.js               Application entry — wires up all modules
     styles/
       main.css            All CSS including theming variables
+      playback.css        3D Playback tab styles (sidebar, timeline, viewport)
     state/
       appState.js          Global APP object, seed blast data
       equipmentState.js    Drill fleet, MPUs, personnel, helpers
@@ -42,6 +43,13 @@ KirraScheduler/
       forecastView.js      Explosive forecast dashboard
       conformanceView.js   Conformance tracking
       patternLibrary.js    Blast pattern reference
+      playbackView.js      3D Playback — lazy init, sidebar, scene refresh
+    three/
+      PlaybackScene.js     Three.js scene, camera, lights, orbit controls
+      PitShellRenderer.js  Triangulated surface meshes with elevation gradient
+      BlastGeometry.js     Blast boundary outlines and fills
+      EquipmentModels.js   Procedural drill and MPU meshes
+      PlaybackTimeline.js  Day-by-day schedule state calculation
     dialogs/
       blastModal.js        Add/edit blast form
       blockEditModal.js    Per-block drill assignment and rates
@@ -55,13 +63,16 @@ KirraScheduler/
       themeToggle.js        Light/dark + colorblind mode toggles
       modal.js              Generic modal show/hide utility
     io/
-      kirraImport.js        Kirra project file parser
+      kirraImport.js        Kirra project file parser (.kirra / .json)
+      kapImport.js          KAP file parser (.kap ZIP archive, uses JSZip)
       dxfImport.js          DXF blast hole importer
       importPreview.js      Import confirmation dialog
-      exportSchedule.js     JSON schedule export
+      exportSchedule.js     KGP + CSV export
       dropZone.js           Drag-and-drop file handler
     utils/
       dateUtils.js          Date arithmetic and formatting
+    aiCommentary/           AI agent session notes (dated markdown)
+    aiPlans/                AI agent implementation plans (dated markdown)
 ```
 
 ## Module Dependency Graph
@@ -74,6 +85,7 @@ graph TD
   main --> forecastView[forecastView.js]
   main --> conformanceView[conformanceView.js]
   main --> patternLibrary[patternLibrary.js]
+  main --> playbackView[playbackView.js]
   main --> tabs[tabs.js]
   main --> contextMenu[contextMenu.js]
   main --> blastModal[blastModal.js]
@@ -84,6 +96,7 @@ graph TD
   main --> exportSchedule[exportSchedule.js]
   main --> dropZone[dropZone.js]
   main --> depEngine[dependencyEngine.js]
+  main --> kapImport[kapImport.js]
 
   ganttView --> depEngine
   ganttView --> blockHelpers[blockHelpers.js]
@@ -99,9 +112,19 @@ graph TD
   ganttDrag --> blockHelpers
   depEngine --> blockHelpers
 
+  playbackView --> playbackScene[PlaybackScene.js]
+  playbackView --> pitShell[PitShellRenderer.js]
+  playbackView --> blastGeom[BlastGeometry.js]
+  playbackView --> equipModels[EquipmentModels.js]
+  playbackView --> timeline[PlaybackTimeline.js]
+
+  kapImport --> jszip[JSZip]
+
   ganttView --> appState[appState.js]
   depEngine --> appState
   blockHelpers --> appState
+  playbackView --> appState
+  kapImport --> appState
   ganttView --> equipState[equipmentState.js]
   depEngine --> equipState
   blockHelpers --> equipState
@@ -109,6 +132,11 @@ graph TD
   ganttView --> dateUtils[dateUtils.js]
   depEngine --> dateUtils
   blockHelpers --> dateUtils
+
+  playbackScene --> three[Three.js]
+  pitShell --> three
+  blastGeom --> three
+  equipModels --> three
 ```
 
 ## Key Design Decisions
@@ -132,3 +160,15 @@ Drill blocks are an optional overlay on the blast data model. A blast without `d
 ### Stateless Rendering
 
 Every call to `renderGantt()` rebuilds the entire Gantt DOM from scratch. This is simple and avoids stale-state bugs. Event listeners are re-attached after each render. Performance is acceptable because the blast count is typically in the tens, not thousands.
+
+### Lazy 3D Initialisation
+
+The Three.js scene, WebGL renderer, and orbit controls are only created when the user first clicks the 3D PLAYBACK tab. This avoids WebGL context overhead when the tab is never used. A `ResizeObserver` handles viewport size changes. The render loop only runs while the Playback tab is visible.
+
+### Local Origin Transform
+
+Mining coordinates are large UTM values (6-7 digits). To maintain GPU floating-point precision, the 3D scene subtracts a centroid from all coordinates before sending them to Three.js. This matches the 2D canvas approach used by the Kirra App. Z elevations are never transformed.
+
+### KAP Import via JSZip
+
+The `.kap` file format (Kirra Application Project) is a ZIP archive containing JSON files. JSZip handles decompression in the browser. Surface data can be 80MB+ uncompressed, so parsing is asynchronous but the `JSON.parse` call is necessarily synchronous and may block the main thread for large files.

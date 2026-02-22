@@ -22,13 +22,60 @@ APP = {
 
   blasts: [ ... ],           // Array of blast objects (see below)
 
-  // Populated by Kirra project import
-  kirraProjectSurfaces: [],
-  kirraProjectSolids: [],
-  chargeConfigs: {},
-  importedBlasts: []
+  // Spatial data for 3D Playback
+  kirraProjectSurfaces: [],  // Array of surface objects (see below)
+  kirraProjectSolids: [],    // Array of solid objects (same structure)
+
+  // KAP import data
+  kapHoleData: {},           // { entityName: [holeObject, ...] }
+  kapPolygons: [],           // Unmatched polygons from KAP drawings
+
+  // Import/config state
+  chargeConfigs: [],         // Charge configurations from Kirra or KAP
+  importedBlasts: []         // Blasts pending merge confirmation
 }
 ```
+
+## Surface Object
+
+Stored in `APP.kirraProjectSurfaces` (populated by Kirra project or KAP import):
+
+```javascript
+{
+  name: "DXF_Surface_123",   // Display name
+  points: [{x, y, z}, ...],  // Vertex array (may be empty for KAP format)
+  triangles: [ ... ],        // See triangle formats below
+  bounds: {                   // Computed on import
+    minX, maxX, minY, maxY, minZ, maxZ
+  },
+  gradient: "hillshade",     // Colour gradient type
+  visible: true,             // Sidebar toggle state
+  opacity: 0.85              // Sidebar opacity slider (0-1)
+}
+```
+
+### Triangle Formats
+
+Surfaces from different sources use different triangle structures:
+
+**Indexed** (from `.kirra` / `.json`):
+```javascript
+{ a: 0, b: 1, c: 2 }       // Indices into points[] array
+```
+
+**Vertex-per-triangle** (from `.kap`):
+```javascript
+{
+  vertices: [
+    {x: 477083, y: 6770447, z: 337},
+    {x: 477089, y: 6770448, z: 337},
+    {x: 477091, y: 6770448, z: 337}
+  ],
+  minZ: 337, maxZ: 337
+}
+```
+
+The `PitShellRenderer` auto-detects and handles both formats.
 
 ## Blast Object
 
