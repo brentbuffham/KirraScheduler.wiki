@@ -6,7 +6,12 @@ This guide walks you through using Kirra Scheduler for the first time — from o
 
 ## Step 1: Open the App
 
-Open Kirra Scheduler in your browser. You will see the **Gantt Schedule** tab with some example blasts already loaded. Take a moment to look around:
+Open Kirra Scheduler in your browser. On first launch, a startup dialog asks:
+
+- **Load Example Data** -- Populates the scheduler with sample blasts, drill rigs, MPUs, ancillary equipment, and personnel so you can explore immediately.
+- **Start From Scratch** -- Begins with an empty schedule. Choose this when you want to set up your own site-specific data from the start.
+
+If you choose "Load Example Data", you will see the **Gantt Schedule** tab with some example blasts already loaded. Take a moment to look around:
 
 - The **header** at the top shows the app logo, a colourblind toggle (CB), a light/dark theme toggle, and an Export button.
 - The **tab bar** lets you switch between views: Gantt Schedule, Blast Overview, Pattern Library, Explosive Forecast, Conformance, Equipment, and Import / DXF.
@@ -19,15 +24,16 @@ Open Kirra Scheduler in your browser. You will see the **Gantt Schedule** tab wi
 Before scheduling, define what equipment you have available.
 
 1. Click the **EQUIPMENT** tab.
-2. You will see three sections: **Drill Fleet**, **MPU Fleet** (loading trucks), and **Personnel**.
+2. You will see five sections: **Drill Fleet**, **MPU Fleet** (loading trucks), **Ancillary Equipment** (dozers, graders, excavators, loaders, rollers), **Personnel**, and **Maintenance Schedule**.
 3. Click **Add Drill** to add each of your drill rigs. For each rig, enter:
    - A name and ID (e.g., "PV271-01")
    - Rig type (e.g., "PV271" or "D65")
    - Minimum and maximum hole diameter it can drill (in mm)
    - Penetration rate in metres per hour (m/hr)
 4. If a drill has upcoming maintenance, add the date range and reason. The scheduler will warn you if drilling is planned during maintenance.
-5. Add your MPUs (emulsion loading trucks) with their daily loading capacity in kg.
-6. Add your personnel with their roles and drill certifications.
+5. Add your MPUs (emulsion loading trucks) with their daily loading capacity in kg. You can assign **multiple MPUs** to a single blast — the scheduler sums their rates to calculate loading duration.
+6. Add your ancillary equipment (dozers, graders, loaders, excavators, rollers) for pattern preparation work. These are assigned to blasts in the **Pattern Preparation** section of the blast form.
+7. Add your personnel with their roles and drill certifications.
 
 ---
 
@@ -37,12 +43,13 @@ Before scheduling, define what equipment you have available.
 2. Click the **+ Add Blast** button in the settings bar.
 3. Fill in the blast details:
    - **Name** — Give it a unique name (e.g., "S4_226_410_V1")
+   - **Pattern Preparation** (optional) — Set a prep start date, duration (days), and assign ancillary equipment (excavators, loaders, dozers, graders, rollers) for floor prep work before drilling
    - **Drill Start** — When drilling should begin
    - **Start Time** — What time of day drilling starts (e.g., 06:00)
    - **D65 / PV Meters** — How many metres of each hole type need to be drilled
    - **Volume and Explosive Mass** — The blast's volume (bcm) and expected explosive (kg)
-   - **Assigned Drills** — Which rigs will work on this blast
-   - **Assigned MPU** — Which loading truck to use
+   - **Assigned Drills** — Which rigs will work on this blast (multi-select)
+   - **Assigned MPUs** — Which loading trucks to use (multi-select). Assigning multiple MPUs proportionally reduces loading time by summing their daily rates.
 4. Click **Save**. The blast appears on the Gantt chart and the dependency engine automatically calculates the loading start and blast date.
 
 Repeat for each blast in your schedule.
@@ -85,7 +92,7 @@ Click **Recalc Dates** after changing these. The loading and blasting dates will
 
 ## Step 6: Work With the Gantt Chart
 
-The Gantt chart has three collapsible sections — **DRILLING**, **LOADING**, and **BLASTING**. Here is how to interact with it:
+The Gantt chart has four collapsible sections — **PATTERN PREP**, **DRILLING**, **LOADING**, and **BLASTING**. Here is how to interact with it:
 
 ### Move a Schedule
 

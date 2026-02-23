@@ -114,9 +114,14 @@ The `PitShellRenderer` auto-detects and handles both formats.
   loadStartManual: false,    // True if user dragged the load bar
   blastDateManual: false,    // True if user dragged the blast milestone
 
+  // Pattern Preparation (optional)
+  prepStart: "2026-02-19",     // ISO date string — start of floor prep
+  prepDays: 2,                 // Duration of prep work in calendar days
+  assignedAncillary: ["EX-01", "DZ-01", "GR-01"],  // Ancillary equipment IDs
+
   // Equipment
   assignedDrills: ["PV271-01", "PV271-02", "PV271-03"],
-  assignedMPU: "MPU-02",
+  assignedMPUs: ["MPU-01", "MPU-02"],  // Array of MPU IDs (multiple MPUs reduce load time)
 
   // Per-blast dependency overrides (null = use global)
   deps: {
@@ -190,6 +195,7 @@ From `equipmentState.js`:
 ```javascript
 {
   id: "MPU-01",
+  name: "MPU #1",
   type: "Emulsion",
   capacity_kg: 20000,
   rateKg_per_day: 100000,
@@ -197,6 +203,55 @@ From `equipmentState.js`:
   maintenance: []
 }
 ```
+
+### Multi-MPU Loading
+
+When multiple MPUs are assigned to a blast (`assignedMPUs: ["MPU-01", "MPU-02"]`), the dependency engine sums their `rateKg_per_day` values to calculate a combined load rate:
+
+```
+combinedRate = sum(mpu.rateKg_per_day for each assigned MPU)
+loadDays = ceil(expMass / combinedRate)
+```
+
+For example, 2 MPUs at 100,000 kg/day each = 200,000 kg/day combined, halving the loading duration. Some mines run 5+ MPUs on a single bench.
+
+## Ancillary Equipment Object
+
+Ancillary equipment is used during the Pattern Preparation phase before drilling begins:
+
+```javascript
+{
+  id: "DZ-01",
+  name: "D9 Dozer #1",
+  type: "Dozer",           // "Dozer", "Grader", "Loader", "Excavator", "Roller"
+  rateM2_per_day: 8000,    // Area prep rate in square metres per day
+  status: "available",     // "available" or "demobilised"
+  maintenance: []
+}
+```
+
+### Default Ancillary Fleet
+
+| ID | Name | Type | Rate (m2/day) |
+|---|---|---|---|
+| DZ-01 | D9 Dozer #1 | Dozer | 8,000 |
+| DZ-02 | D9 Dozer #2 | Dozer | 8,000 |
+| GR-01 | Grader #1 | Grader | 12,000 |
+| EX-01 | Excavator #1 | Excavator | 5,000 |
+| LD-01 | Loader #1 | Loader | 6,000 |
+| RL-01 | Roller #1 | Roller | 15,000 |
+
+### Typical Prep Sequence
+
+The pattern preparation workflow on a mining bench typically follows this order:
+
+1. **Excavator** — Pulls the walls and removes overhanging material
+2. **Loader** — Loads out the batter trims and debris
+3. **Dozer** — Rough-preps the floor for drilling access
+4. **Grader** — Grades the floor to a smooth surface
+5. **Roller** — Compacts the floor for final preparation
+
+Any or none of these can be assigned to a blast's prep phase depending on site conditions.
 
 ## Person Object
 

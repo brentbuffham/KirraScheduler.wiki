@@ -32,7 +32,7 @@ KirraScheduler/
       playback.css        3D Playback tab styles (sidebar, timeline, viewport)
     state/
       appState.js          Global APP object, seed blast data
-      equipmentState.js    Drill fleet, MPUs, personnel, helpers
+      equipmentState.js    Drill fleet, MPUs, ancillary fleet, personnel, helpers
     engine/
       dependencyEngine.js  Date calculation and dependency logic
       blockHelpers.js      Drill block split/merge/calc utilities
@@ -51,14 +51,18 @@ KirraScheduler/
       EquipmentModels.js   Procedural drill and MPU meshes
       PlaybackTimeline.js  Day-by-day schedule state calculation
     dialogs/
-      blastModal.js        Add/edit blast form
+      blastModal.js        Add/edit blast form (incl. prep phase and multi-MPU)
       blockEditModal.js    Per-block drill assignment and rates
       equipmentModal.js    Add/edit equipment forms
+      startupDialog.js     First-run welcome dialog (examples vs fresh start)
+      resetDialog.js       Reset scheduler state dialog
     ui/
       tabs.js              Tab navigation controller
       contextMenu.js       Right-click menu with block operations
-      ganttDrag.js          Drag-to-reschedule on Gantt bars
+      ganttDrag.js          Drag-to-reschedule on Gantt bars (incl. prep phase)
+      ganttResize.js        Resize-to-reschedule on Gantt bars (incl. prep phase)
       ganttConnectors.js    SVG dependency arrows overlay
+      delayPalette.js       Sidebar palette: drills, MPUs, ancillary, crew, delays
       tooltip.js           Hover tooltips for Gantt bars
       themeToggle.js        Light/dark + colorblind mode toggles
       modal.js              Generic modal show/hide utility

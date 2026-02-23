@@ -5,10 +5,10 @@ The dependency engine automatically calculates loading start dates and blast dat
 ## Dependency Chain
 
 ```
-Drilling ──(drillPctForLoad)──> Loading ──(loadPctForBlast + minLeadDays)──> Blasting
+Pattern Prep ──> Drilling ──(drillPctForLoad)──> Loading ──(loadPctForBlast + minLeadDays)──> Blasting
 ```
 
-Each stage can begin when the previous stage reaches a configurable completion percentage.
+Pattern Preparation is an optional phase that precedes drilling. It has no automated dependency linkage — the user sets `prepStart` and `prepDays` manually. The remaining phases cascade based on configurable completion percentages.
 
 ## Global Settings
 
@@ -45,7 +45,12 @@ For each blast, the engine calculates in order:
 2. **Loading start** -- `drillStart + ceil(drillDays x drillPctForLoad)`. For block-aware blasts with 100% threshold, uses the latest block end date.
 3. **Predecessor check** -- If the blast has a predecessor, validate that timing constraints are met.
 4. **Manual override** -- If `loadStartManual` is set, keep the user's date but warn if it breaches the calculated earliest date.
-5. **Loading days** -- `ceil(expMass / loadRate)`.
+5. **Loading days** -- Calculated using the combined rate of all assigned MPUs:
+   - Look up each MPU in `blast.assignedMPUs` (with fallback to legacy `blast.assignedMPU`)
+   - Sum their `rateKg_per_day` values to get `combinedLoadRate`
+   - `loadDays = ceil(expMass / combinedLoadRate)`
+   - If no MPU is assigned or the combined rate is zero, falls back to `ceil(expMass / blast.loadRate)`
+   - Example: 2 MPUs at 100,000 kg/day each = 200,000 kg/day combined, halving the loading duration
 6. **Blast date** -- The later of: drill ready date (`drillStart + ceil(drillDays x drillPctForBlast)`) and load ready date (`loadStart + loadDays`), plus `minLeadDays`.
 7. **Manual blast override** -- If `blastDateManual` is set, keep the user's date but warn on breach.
 8. **Maintenance check** -- Flag warnings if any assigned drill's maintenance window overlaps the drilling period.

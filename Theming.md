@@ -8,7 +8,7 @@ Dark backgrounds with light text. Designed for extended use in mine site offices
 
 - Background: dark greys (`#1a1a2e`, `#16213e`)
 - Text: light grey/white
-- Accent colours: blue (drill), amber (load), red (blast)
+- Accent colours: teal (prep), blue (drill), amber (load), red (blast)
 
 ## Light Mode
 
@@ -39,6 +39,7 @@ All theming is driven by CSS custom properties defined in `src/styles/main.css`:
 :root {
   --bg-primary: #1a1a2e;
   --accent-brand: #e53935;
+  --accent-prep: #14b8a6;
   --accent-drill: #3b82f6;
   --accent-load: #f59e0b;
   --accent-blast: #ef4444;
