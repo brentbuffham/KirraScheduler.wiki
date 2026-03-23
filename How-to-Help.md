@@ -21,12 +21,12 @@ npm install
 npm run dev
 ```
 
-The development server starts at `http://localhost:5174/KirraScheduler/`. On first load, choose **Load Example Data** to populate the app with sample blasts and equipment.
+The development server starts at `http://localhost:5174/`. On first load, choose **Load Example Data** to populate the app with sample blasts and equipment.
 
 ### Build
 
 ```bash
-npm run build     # production build to docs/
+npm run build     # production build to docs/ (GitHub Pages)
 npm run preview   # preview the production build locally
 ```
 
@@ -162,7 +162,11 @@ The application could be improved for keyboard navigation and screen reader supp
 - [[Gantt-Chart]] -- Gantt layout, interactions, and bar types
 - [[Dependencies]] -- How the dependency engine calculates dates
 - [[Equipment]] -- Drill rigs, MPUs, ancillary fleet, and personnel
-- [[Pattern-Preparation]] -- The new floor prep phase
+- [[Pattern-Library]] -- Drill and blast pattern definitions
+- [[Pattern-Preparation]] -- The floor prep phase
+- [[Blast-Overview]] -- Summary table with depth profiles and pattern assignment
+- [[Explosive-Forecast]] -- Weekly explosive demand forecast
+- [[Conformance]] -- Planned vs actual tracking
 - [[Import-Export]] -- File format support and import workflows
 - [[Quick-Start]] -- End-to-end user guide
 

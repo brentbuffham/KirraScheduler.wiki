@@ -10,8 +10,8 @@ Requires [Node.js](https://nodejs.org/) v18+ and npm.
 git clone https://github.com/brentbuffham/KirraScheduler.git
 cd KirraScheduler
 npm install
-npm run dev       # development server with hot reload
-npm run build     # production build to dist/
+npm run dev       # development server with hot reload (port 5174)
+npm run build     # production build to docs/
 npm run preview   # preview the production build locally
 ```
 
@@ -24,7 +24,7 @@ KirraScheduler/
   vite.config.js          Base path, output dir config
   public/
     icons/                Static assets (app icons)
-  docs/                   Production build output (GitHub Pages)
+  docs/                   Production build output (GitHub Pages, custom domain: kirra-scheduler.com)
   src/
     main.js               Application entry — wires up all modules
     styles/
@@ -33,16 +33,22 @@ KirraScheduler/
     state/
       appState.js          Global APP object, seed blast data
       equipmentState.js    Drill fleet, MPUs, ancillary fleet, personnel, helpers
+      delayTypes.js        Delay type definitions (UD, SD, SM, UM, UP, SP, UW, SW, LP)
+      crewRoles.js         Crew role definitions (OP, FT, SF) and allocation helpers
     engine/
       dependencyEngine.js  Date calculation and dependency logic
       blockHelpers.js      Drill block split/merge/calc utilities
+      autoCalc.js          Recalculate drill/load/prep days from equipment rates
+      fleetConflicts.js    Daily drill usage map and over-allocation detection
+      depthBinning.js      Vertical ray-casting through solids for depth histograms
     views/
       ganttView.js         Gantt chart rendering (largest module)
-      blastOverview.js     Blast summary table
+      blastOverview.js     Blast summary table with depth profiles and pattern drop
+      blastCalendar.js     Calendar month-grid sub-tab for blast overview
       equipmentView.js     Equipment management tables
-      forecastView.js      Explosive forecast dashboard
-      conformanceView.js   Conformance tracking
-      patternLibrary.js    Blast pattern reference
+      forecastView.js      Explosive forecast dashboard (weekly buckets)
+      conformanceView.js   Conformance tracking (CSV import, API providers)
+      patternLibrary.js    Pattern cards, CSV import/export, add/edit/copy dialog
       playbackView.js      3D Playback — lazy init, sidebar, scene refresh
     three/
       PlaybackScene.js     Three.js scene, camera, lights, orbit controls
@@ -61,8 +67,10 @@ KirraScheduler/
       contextMenu.js       Right-click menu with block operations
       ganttDrag.js          Drag-to-reschedule on Gantt bars (incl. prep phase)
       ganttResize.js        Resize-to-reschedule on Gantt bars (incl. prep phase)
+      ganttSelect.js        Multi-select for Gantt rows
+      ganttReorder.js       Drag-to-reorder blast rows in Gantt
       ganttConnectors.js    SVG dependency arrows overlay
-      delayPalette.js       Sidebar palette: drills, MPUs, ancillary, crew, delays
+      delayPalette.js       Sidebar palette: drills, MPUs, ancillary, crew, delays, patterns
       tooltip.js           Hover tooltips for Gantt bars
       themeToggle.js        Light/dark + colorblind mode toggles
       modal.js              Generic modal show/hide utility
@@ -71,7 +79,9 @@ KirraScheduler/
       kapImport.js          KAP file parser (.kap ZIP archive, uses JSZip)
       dxfImport.js          DXF blast hole importer
       importPreview.js      Import confirmation dialog
-      exportSchedule.js     KGP + CSV export
+      exportSchedule.js     KGP + CSV export, pattern/equipment template exports
+      calendarExport.js     iCal (.ics) and calendar CSV export
+      equipmentLibrary.js   Equipment fleet CSV template/library import/export
       dropZone.js           Drag-and-drop file handler
     utils/
       dateUtils.js          Date arithmetic and formatting

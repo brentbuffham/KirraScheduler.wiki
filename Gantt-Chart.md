@@ -80,6 +80,14 @@ Click any section header (PATTERN PREP, DRILLING, LOADING, BLASTING) to collapse
 
 Hold **Shift+Scroll** or **Alt+Scroll** to scroll the Gantt timeline left/right.
 
+### Multi-Select
+
+Hold **Ctrl** (or **Cmd** on Mac) and click multiple blast names to select them. Multi-selected blasts can be acted on together via the context menu (e.g., set status, remove).
+
+### Reorder Blasts
+
+Drag a blast name vertically to reorder it within the schedule. The new order is preserved when the Gantt re-renders.
+
 ### Context Menu
 
 Right-click any blast name to access:
@@ -89,4 +97,33 @@ Right-click any blast name to access:
 - Split Drill (creates two blocks) or Add Block (if already split)
 - Edit Block (opens the block editor for that specific block)
 - Merge Blocks (combines all blocks back to a single schedule)
+- No Drill / No Load / No Blast (exclude a phase)
 - Duplicate / Remove
+
+### Delay Palette
+
+A sidebar palette appears beside the Gantt chart containing:
+
+- **Drill rigs** -- Drag onto a DRILLING row to assign a drill
+- **MPUs** -- Drag onto a LOADING row to assign an MPU
+- **Ancillary** -- Drag onto a PATTERN PREP row to assign ancillary equipment
+- **Crew** -- Drag operator/technician/shot firer chips onto phase rows
+- **Delay types** -- Drag delay chips (UD, SD, SM, UM, UP, SP, UW, SW, LP) onto bars to add schedule interruptions
+- **Patterns** -- Patterns marked as visible in the Pattern Library appear as draggable chips
+
+### Auto Schedule
+
+Click **Auto Schedule** in the Gantt toolbar to automatically stack and sequence blasts. The auto-scheduler:
+
+- Orders blasts by their drill start date
+- Stacks drilling across available rigs to minimise idle time
+- Applies the **Drill Overlap %** setting to control how much overlap is allowed between consecutive blasts' drilling phases
+- Recalculates all dependency-driven dates after stacking
+
+### Recalc Dates
+
+Click **Recalc Dates** to run the dependency engine across all blasts, updating loading start dates and blast dates based on the current dependency settings and equipment assignments.
+
+### Plan Week Colours
+
+The Gantt settings bar includes a **Plan Cycle** dropdown that controls repeating colour bands on the timeline columns. This helps visualise planning periods (e.g., weekly or fortnightly cycles) across the schedule.

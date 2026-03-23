@@ -80,3 +80,33 @@ When a blast has drill blocks:
 - For 100% drill thresholds, the **latest-ending block** determines when drilling is considered complete
 - Maintenance checks run per-block against each block's specific drill assignments
 - The dependency connector anchors to the last-ending block sub-row in the Gantt
+
+## Auto Schedule
+
+The **Auto Schedule** function (`autoSchedule()` in `dependencyEngine.js`) automatically stacks and sequences drilling across the schedule:
+
+1. Sorts blasts by their current drill start date
+2. Tracks each drill rig's availability end date
+3. For each blast, finds the earliest date when all assigned rigs are available
+4. Applies the **Drill Overlap %** setting -- this controls how much of the previous blast's drilling can overlap with the next blast on the same rig (e.g., 0% = no overlap, 50% = next blast can start when the previous is 50% drilled)
+5. Sets the new drill start date and recalculates all downstream dates via the dependency engine
+
+Auto Schedule preserves equipment assignments -- it only adjusts timing. It is useful for quickly building an initial schedule or rebalancing after equipment changes.
+
+## Auto Calc
+
+The **Recalc** function (`recalcBlastAuto()` in `autoCalc.js`) recalculates drill days, load days, and prep days for a blast based on current equipment rates. It accounts for:
+
+- Combined penetration rates of all assigned drills (using effective hours)
+- Combined loading rates of all assigned MPUs
+- Drill and load progress -- only the remaining work is recalculated (e.g., if 40% drilled, recalculates based on the remaining 60% of metres)
+
+## Fleet Conflict Detection
+
+The fleet conflict system (`fleetConflicts.js`) detects when drill rigs are over-allocated:
+
+1. Builds a daily usage map showing which drills are assigned to which blasts on each day
+2. Identifies **per-drill conflicts** -- a single rig assigned to two or more blasts on the same day
+3. Identifies **per-model conflicts** -- more rigs of a given type assigned than exist in the fleet on a given day
+
+Conflict cells are highlighted on the Gantt chart with a warning visual. The conflict data is recalculated each time the Gantt renders.

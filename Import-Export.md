@@ -105,22 +105,54 @@ KAP import uses [JSZip](https://stuk.github.io/jszip/) for ZIP decompression, ma
 
 ## Export
 
+The **Export** button in the header opens a dropdown menu with the following export options:
+
 ### Kirra Gantt Project (.kgp)
 
-Click **Export** in the header and select **Kirra Gantt Project**. This saves the complete scheduler state as a JSON file:
+Saves the complete scheduler state as a JSON file:
 
 - All blast records with dates, assignments, drill blocks, and drill rates
-- Equipment fleet (drills, MPUs, personnel)
+- Equipment fleet (drills, MPUs, ancillary, personnel)
 - Pattern library
 - Dependency settings and application configuration
 - Maintenance windows and personnel roster
+- Conformance data (targets and actuals)
+- Product library
 - Surface and solid geometry (full arrays for 3D playback round-trip)
 
 The `.kgp` file can be re-imported to fully restore the scheduler to its saved state.
 
-### CSV Export
+### Schedule Spreadsheet (.csv)
 
-Click **Export** and select **CSV** to download a spreadsheet-friendly summary of all blasts with key metrics (name, dates, meters, volume, explosive mass, assignments).
+A spreadsheet-friendly summary of all blasts with columns for: name, status, mode, surface area, volume, explosive mass, drill meters, hole count, hole types, dates, assignments, load rate, dependency settings, predecessor, and drill/load progress.
+
+### Pattern Library Template (.csv)
+
+A blank CSV template with example rows and comment lines explaining each column. Users fill in their site-specific patterns and import the file via the Pattern Library tab. See [[Pattern-Library]] for details.
+
+### Pattern Library (.csv)
+
+Exports the current pattern library as a CSV file.
+
+### Equipment Library Template (.csv)
+
+A blank CSV template for defining drill rigs, MPUs, ancillary equipment, and personnel. Fill in and import via the Equipment tab.
+
+### Equipment Library (.csv)
+
+Exports the current equipment fleet as a CSV file.
+
+### Calendar Export (iCal / CSV)
+
+From the Blast Calendar sub-tab of the [[Blast-Overview]], a calendar export dialog offers:
+
+**Mode selection:**
+- **Per-phase** -- One event per phase per blast (Prep, Drill, Load, Blast)
+- **Per-blast** -- One event per blast spanning its full date range
+
+**Export formats:**
+- **iCal (.ics)** -- Standard calendar format compatible with Outlook, Google Calendar, Apple Calendar, and other calendar applications. Events include blast details (volume, explosive mass, assigned equipment, hole types) in the description field.
+- **Calendar CSV (.csv)** -- Per-phase format includes: Blast Name, Phase, Start Date, End Date, Days, Status, Volume, Surface Area, Exp Mass, Assigned Drills, Assigned MPUs, Hole Types. Per-blast format includes all phase date columns in a single row per blast.
 
 ## File Formats Summary
 
@@ -131,4 +163,10 @@ Click **Export** and select **CSV** to download a spreadsheet-friendly summary o
 | `.json` / `.kirra` | Kirra project | Import | Full project with holes, surfaces, solids, polygons |
 | `.kap` | Kirra Application Project | Import | ZIP archive with surfaces, holes, drawings, configs |
 | `.kgp` | Kirra Gantt Project | Import / Export | Full scheduler state (round-trip) |
-| `.csv` | Spreadsheet | Export | Blast summary table |
+| `.csv` | Schedule spreadsheet | Export | Blast summary table with all metrics |
+| `.csv` | Pattern template | Export | Blank pattern template for CSV import |
+| `.csv` | Pattern library | Export | Current pattern definitions |
+| `.csv` | Equipment template | Export | Blank equipment template for CSV import |
+| `.csv` | Equipment library | Export | Current fleet definitions |
+| `.csv` | Calendar CSV | Export | Schedule for calendar/spreadsheet apps |
+| `.ics` | iCal | Export | Calendar events for Outlook / Google Calendar |

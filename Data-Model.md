@@ -264,6 +264,99 @@ Any or none of these can be assigned to a blast's prep phase depending on site c
 }
 ```
 
+## Pattern Object
+
+Stored in `APP.patterns`:
+
+    {
+      id: "PROD-229-12",
+      type: "PRODUCTION",
+      benchHt: 12,
+      diam: 229,
+      pf: 0.7,
+      burden: 7.1,
+      spacing: 8.2,
+      subdrill: 1.5,
+      stemming: 4.0,
+      holeAngle: 90,
+      visibleToGantt: true
+    }
+
+Available types: PRODUCTION, BUFFER, BATTER, STAB, FACE, CONTOUR, TOE, RAMP, SUMP, ORE, WASTE, PRESPLIT, YELLOW, or any custom string.
+
+See [[Pattern-Library]] for the full pattern management system.
+
+## Delay Types
+
+Delays are schedule interruptions that can be added to Gantt bars via the drag-and-drop palette. Defined in `src/state/delayTypes.js`:
+
+| Code | Label | Colour | Category |
+|---|---|---|---|
+| UD | Unscheduled Down | Red (#ef4444) | Down |
+| SD | Scheduled Down | Orange (#f97316) | Down |
+| SM | Scheduled Maintenance | Purple (#a855f7) | Maintenance |
+| UM | Unscheduled Maintenance | Pink (#ec4899) | Maintenance |
+| UP | Unscheduled Process | Cyan (#06b6d4) | Process |
+| SP | Scheduled Process | Teal (#14b8a6) | Process |
+| UW | Unscheduled Weather | Slate (#64748b) | Weather |
+| SW | Scheduled Weather | Grey (#94a3b8) | Weather |
+| LP | Low People | Yellow (#eab308) | People |
+
+Delay object structure:
+
+    {
+      id: "delay-1711234567890-1",
+      type: "UD",
+      label: "Unscheduled Down",
+      start: "2026-03-05",
+      days: 1,
+      section: "drilling"
+    }
+
+## Crew Roles
+
+Crew allocation for drill and loading phases. Defined in `src/state/crewRoles.js`:
+
+| Code | Label | Colour |
+|---|---|---|
+| OP | Operator | Cyan (#22d3ee) |
+| FT | Field Technician | Purple (#a78bfa) |
+| SF | Shot Firer | Orange (#fb923c) |
+
+Each drill and MPU can specify `crewRequired: { OP: 1, FT: 0, SF: 0 }`. The crew system calculates how many operators, technicians, and shot firers are needed per blast phase and displays allocation badges on the Gantt chart.
+
+Blast-level crew allocation structure:
+
+    {
+      crewAllocated: {
+        drilling: { OP: 2, FT: 0, SF: 0 },
+        loading:  { OP: 1, FT: 0, SF: 1 }
+      }
+    }
+
+## Conformance Data
+
+Stored in `APP.conformance`:
+
+    {
+      targetBCM: 200000,
+      actualBCM: 0,
+      actuals: [
+        {
+          blastName: "S4_226_410_V1",
+          actualBCM: 165000,
+          actualExpKg: 320000,
+          actualBlastDate: "2026-03-02",
+          status: "fired",
+          actualDrillMeters: 9800,
+          actualLoadKg: 315000
+        }
+      ],
+      dateLocale: "australia"
+    }
+
+See [[Conformance]] for the full conformance tracking system.
+
 ## Coordinate Conventions
 
 - Dates are ISO strings: `"2026-02-23"`
